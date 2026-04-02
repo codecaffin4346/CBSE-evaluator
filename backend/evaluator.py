@@ -42,13 +42,23 @@ class Evaluator:
                 return q
         return None
 
-    def evaluate(self, grade, subject, q_id, student_answer):
-        question_data = self.get_question(grade, subject, q_id)
+    def evaluate(self, grade, subject, q_id, student_answer, custom_question=None):
+        if q_id == "custom" and custom_question:
+            scheme_data = self._generate_dynamic_marking_scheme(grade, subject, custom_question)
+            question_data = {
+                "id": "custom",
+                "question": custom_question,
+                "marking_scheme": scheme_data.get('scheme', {}),
+                "ideal_answer": scheme_data.get('ideal_answer', "Refer to NCERT Context.")
+            }
+        else:
+            question_data = self.get_question(grade, subject, q_id)
+            
         if not question_data:
             return {"error": "Question not found"}
 
         marking_scheme = question_data['marking_scheme']
-        total_marks = marking_scheme['total_marks']
+        total_marks = marking_scheme.get('total_marks', 2)
         keywords = marking_scheme.get('keywords', [])
         
         # 1. RAG Context Retrieval
@@ -96,6 +106,44 @@ class Evaluator:
                 return self._mock_eval(marking_scheme, found_keywords, total_marks)
         else:
             return self._mock_eval(marking_scheme, found_keywords, total_marks)
+
+    def _generate_dynamic_marking_scheme(self, grade, subject, question):
+        """Generates a marking scheme on-the-fly for custom questions."""
+        if not self.model:
+            return {"total_marks": 2, "steps": [{"criteria": "General Accuracy", "marks": 2}], "keywords": []}
+            
+        ncert_context = ""
+        if self.rag:
+            ncert_context = self.rag.query(str(grade), subject, question)
+            
+        prompt = f"""
+        ACT AS A CBSE CURRICULUM EXPERT.
+        Generate a strictly structured marking scheme for this question based on NCERT standards.
+        
+        GRADE: {grade} | SUBJECT: {subject}
+        QUESTION: {question}
+        NCERT CONTEXT: {ncert_context}
+        
+        RESPOND WITH VALID JSON ONLY:
+        {{
+            "scheme": {{
+                "total_marks": int (usually 2-5),
+                "steps": [{{ "criteria": str (technical step), "marks": float }}],
+                "keywords": [str (technical terms required)]
+            }},
+            "ideal_answer": str (concise correct response based on NCERT)
+        }}
+        """
+        try:
+            response = self.model.generate_content(prompt)
+            text = response.text.replace('```json', '').replace('```', '').strip()
+            return json.loads(text)
+        except Exception as e:
+            print(f"[DYNAMIC_SCHEME] Error: {e}")
+            return {
+                "scheme": {"total_marks": 2, "steps": [{"criteria": "General Accuracy", "marks": 2}], "keywords": []},
+                "ideal_answer": "Refer to NCERT context for accuracy."
+            }
 
     def _mock_eval(self, marking_scheme, found_keywords, total_marks):
         num_keywords = len(marking_scheme.get('keywords', []))

@@ -9,6 +9,7 @@ function App() {
   const [questions, setQuestions] = useState([])
   const [currentQuestion, setCurrentQuestion] = useState(null)
   const [answer, setAnswer] = useState('')
+  const [customQuestion, setCustomQuestion] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [isTeacherMode, setIsTeacherMode] = useState(false)
@@ -50,7 +51,8 @@ function App() {
           grade: selectedGrade,
           subject: selectedSubject,
           q_id: currentQuestion.id,
-          answer: answer
+          answer: answer,
+          custom_question: currentQuestion.id === 'custom' ? customQuestion : null
         })
       })
       const data = await response.json()
@@ -107,15 +109,34 @@ function App() {
             <label>Select Question {isTeacherMode && <span className="teacher-tag">Review Mode</span>}</label>
             <select 
               value={currentQuestion?.id || ''} 
-              onChange={(e) => setCurrentQuestion(questions.find(q => q.id === e.target.value))}
+              onChange={(e) => {
+                if(e.target.value === 'custom') {
+                  setCurrentQuestion({id: 'custom', question: 'Custom Question'})
+                } else {
+                  setCurrentQuestion(questions.find(q => q.id === e.target.value))
+                }
+              }}
             >
               {questions.map(q => <option key={q.id} value={q.id}>{q.question.substring(0, 50)}...</option>)}
+              <option value="custom">➕ Type Your Own Question...</option>
               {questions.length === 0 && <option value="">No questions available</option>}
             </select>
           </div>
-          {currentQuestion && (
+          {currentQuestion && currentQuestion.id !== 'custom' && (
             <div style={{marginTop: '1rem', fontStyle: 'italic', color: 'var(--text-main)'}}>
               "{currentQuestion.question}"
+            </div>
+          )}
+          {currentQuestion?.id === 'custom' && (
+            <div style={{marginTop: '1.5rem'}}>
+              <label style={{fontSize: '0.8rem', opacity: 0.8}}>Enter Custom Question</label>
+              <textarea 
+                rows="3"
+                placeholder="E.g. What is the role of hydrochloric acid in our stomach?"
+                style={{marginTop: '0.5rem', minHeight: '60px', fontSize: '0.9rem'}}
+                value={customQuestion}
+                onChange={(e) => setCustomQuestion(e.target.value)}
+              />
             </div>
           )}
         </div>

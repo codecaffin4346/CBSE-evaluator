@@ -25,11 +25,12 @@ def evaluate():
     subject = data.get('subject')
     q_id = data.get('q_id')
     answer = data.get('answer')
+    custom_question = data.get('custom_question')  # New field
     
     if not all([grade, subject, q_id, answer]):
         return jsonify({"error": "Missing required fields"}), 400
         
-    result = evaluator.evaluate(grade, subject, q_id, answer)
+    result = evaluator.evaluate(grade, subject, q_id, answer, custom_question=custom_question)
     return jsonify(result)
 
 if __name__ == '__main__':
