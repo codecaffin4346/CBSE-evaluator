@@ -21,8 +21,10 @@ nosetests.xml
 coverage.xml
 *,cover
 .hypothesis/
+backend/vector_db/
 backend/chroma_db/
 backend/data_pipeline/__pycache__/
+backend/data_pipeline/training_data/
 
 # Frontend
 node_modules/
