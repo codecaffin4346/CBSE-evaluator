@@ -1,0 +1,139 @@
+{
+  "6": {
+    "Science": [
+      {
+        "id": "s6_1",
+        "question": "What are the major nutrients in our food?",
+        "ideal_answer": "The major nutrients in our food are carbohydrates, proteins, fats, vitamins, and minerals. In addition, food also contains dietary fibres and water.",
+        "marking_scheme": {
+          "total_marks": 5,
+          "steps": [
+            {"criteria": "Mention carbohydrates, proteins, fats", "marks": 2},
+            {"criteria": "Mention vitamins and minerals", "marks": 1},
+            {"criteria": "Mention dietary fibres and water", "marks": 2}
+          ],
+          "keywords": ["carbohydrates", "proteins", "fats", "vitamins", "minerals", "dietary fibres", "water"]
+        }
+      }
+    ]
+  },
+  "7": {
+    "Science": [
+      {
+        "id": "s7_1",
+        "question": "Differentiate between autotrophs and heterotrophs.",
+        "ideal_answer": "Autotrophs are organisms that can make their own food from simple substances (e.g., green plants). Heterotrophs are organisms that depend on others for their food (e.g., animals).",
+        "marking_scheme": {
+          "total_marks": 2,
+          "steps": [
+            {"criteria": "Definition of autotrophs", "marks": 1},
+            {"criteria": "Definition of heterotrophs", "marks": 1}
+          ],
+          "keywords": ["autotrophs", "heterotrophs", "plants", "animals", "food"]
+        }
+      }
+    ]
+  },
+  "8": {
+    "Maths": [
+      {
+        "id": "m8_1",
+        "question": "Solve the equation: 2x + 5 = 15.",
+        "ideal_answer": "Substracting 5 from both sides: 2x = 10. Dividing by 2: x = 5.",
+        "marking_scheme": {
+          "total_marks": 3,
+          "steps": [
+            {"criteria": "Subtracting constant", "marks": 1},
+            {"criteria": "Dividing by coefficient", "marks": 1},
+            {"criteria": "Final correct value of x", "marks": 1}
+          ],
+          "keywords": ["x=5", "2x=10"]
+        }
+      }
+    ]
+  },
+  "9": {
+    "Social Science": [
+      {
+        "id": "ss9_1",
+        "question": "What was the French Revolution?",
+        "ideal_answer": "The French Revolution (1789-1799) was a period of social and political upheaval in France that led to the end of the monarchy and the rise of democratic ideals.",
+        "marking_scheme": {
+          "total_marks": 5,
+          "steps": [
+            {"criteria": "Mention year 1789", "marks": 1},
+            {"criteria": "Against monarchy", "marks": 2},
+            {"criteria": "Impact on democracy", "marks": 2}
+          ],
+          "keywords": ["1789", "monarchy", "democracy", "bastille", "france"]
+        }
+      }
+    ]
+  },
+  "10": {
+    "Science": [
+      {
+        "id": "s10_1",
+        "question": "Explain the process of photosynthesis.",
+        "ideal_answer": "Photosynthesis is the process by which green plants make their own food (glucose) from carbon dioxide and water in the presence of sunlight and chlorophyll. The balanced equation is: 6CO2 + 6H2O -> C6H12O6 + 6O2.",
+        "marking_scheme": {
+          "total_marks": 5,
+          "steps": [
+            {"criteria": "Definition of photosynthesis", "marks": 1},
+            {"criteria": "Mention raw materials (CO2, H2O)", "marks": 1},
+            {"criteria": "Mention conditions (Sunlight, Chlorophyll)", "marks": 1},
+            {"criteria": "Balanced chemical equation", "marks": 2}
+          ],
+          "keywords": ["glucose", "carbon dioxide", "water", "sunlight", "chlorophyll", "equation"]
+        }
+      },
+      {
+        "id": "sci_10_ch1_q1",
+        "question": "Why should a magnesium ribbon be cleaned before burning in air?",
+        "ideal_answer": "Magnesium is a very reactive metal. When stored, it reacts with oxygen in the air to form a stable layer of magnesium oxide (MgO) on its surface. This layer prevents further reaction of magnesium with oxygen. Therefore, the magnesium ribbon is cleaned by rubbing it with sandpaper to remove this protective oxide layer so that it can burn easily in air.",
+        "marking_scheme": {
+            "total_marks": 2,
+            "steps": [
+                {"criteria": "Mentioning the formation of a protective magnesium oxide layer", "marks": 1},
+                {"criteria": "Explaining that cleaning removes this layer to allow the reaction/burning", "marks": 1}
+            ],
+            "keywords": ["protective layer", "magnesium oxide", "sandpaper", "prevent further reaction"]
+        }
+      }
+    ]
+  },
+  "11": {
+    "Chemistry": [
+      {
+        "id": "c11_1",
+        "question": "What is Avogadro's constant?",
+        "ideal_answer": "Avogadro's constant (NA) is the number of constituent particles (usually atoms or molecules) per mole of a given substance. Its value is 6.022 x 10^23.",
+        "marking_scheme": {
+          "total_marks": 2,
+          "steps": [
+            {"criteria": "Definition of constant", "marks": 1},
+            {"criteria": "Correct numerical value", "marks": 1}
+          ],
+          "keywords": ["6.022", "10^23", "particles", "mole"]
+        }
+      }
+    ]
+  },
+  "12": {
+    "Physics": [
+      {
+        "id": "p12_1",
+        "question": "State Coulomb's law and write its mathematical form.",
+        "ideal_answer": "Coulomb's law states that the force of attraction or repulsion between two point charges is directly proportional to the product of the magnitudes of charges and inversely proportional to the square of the distance between them. F = k * (q1 * q2) / r^2.",
+        "marking_scheme": {
+          "total_marks": 3,
+          "steps": [
+            {"criteria": "Statement of the law", "marks": 2},
+            {"criteria": "Mathematical formula", "marks": 1}
+          ],
+          "keywords": ["proportional", "product", "inversely", "square", "distance", "charges"]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+# Environment 
+.env
+*.env
+.vscode/
+.idea/
+
+# Backend
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*,cover
+.hypothesis/
+backend/chroma_db/
+backend/data_pipeline/__pycache__/
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+frontend/coverage/
+
+# Misc
+*.log
+.temp/
+tmp/
+brain/
+*.webp
+*.png
+*.jpg
+*.jpeg
